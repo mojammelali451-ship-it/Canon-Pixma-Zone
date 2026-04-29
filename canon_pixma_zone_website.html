@@ -1,0 +1,257 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700;800&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --dark:#0A0A0A;--dark2:#111318;--dark3:#1A1D25;
+  --red:#CC0000;--red2:#E30000;--red-light:#FFF0F0;
+  --white:#FFFFFF;--bg:#F5F5F5;--text:#111;--muted:#6B7280;--border:#E5E7EB;
+  --accent:#FFD700;--accent2:#FFC107;
+  --card:#FFFFFF;
+}
+body{font-family:'Manrope',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* NAV */
+nav{background:var(--dark);height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;position:sticky;top:0;z-index:200;border-bottom:2px solid var(--red)}
+.logo-area{display:flex;align-items:center;gap:0.7rem}
+.logo-icon{background:var(--red);color:#fff;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;padding:0.3rem 0.6rem;border-radius:6px;letter-spacing:1px}
+.logo-text .l1{font-family:'Bebas Neue',sans-serif;font-size:1.25rem;color:#fff;letter-spacing:2px;line-height:1}
+.logo-text .l2{font-size:0.6rem;color:rgba(255,255,255,0.4);letter-spacing:2.5px;text-transform:uppercase}
+.nav-links{display:flex;gap:1.5rem;list-style:none}
+.nav-links a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.84rem;font-weight:500;transition:color 0.2s}
+.nav-links a:hover{color:var(--accent)}
+.nav-cta{background:var(--red);color:#fff;padding:0.45rem 1.2rem;border-radius:7px;font-weight:700;font-size:0.84rem;text-decoration:none;white-space:nowrap;transition:background 0.2s}
+.nav-cta:hover{background:#a80000}
+
+/* HERO */
+.hero{background:var(--dark);padding:5rem 2rem 4.5rem;text-align:center;position:relative;overflow:hidden}
+.hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:40px 40px}
+.hero-glow{position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(204,0,0,0.25) 0%,transparent 65%)}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red),var(--accent),var(--red))}
+.hero-badge{position:relative;z-index:1;display:inline-flex;align-items:center;gap:0.5rem;background:rgba(255,215,0,0.12);border:1px solid rgba(255,215,0,0.3);color:var(--accent);font-size:0.74rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:0.3rem 1rem;border-radius:50px;margin-bottom:1.3rem}
+.hero h1{position:relative;z-index:1;font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,7vw,5.5rem);color:#fff;line-height:1;margin-bottom:0.4rem;letter-spacing:3px}
+.hero h1 span{color:var(--red)}
+.hero-tagline{position:relative;z-index:1;font-size:1rem;color:rgba(255,255,255,0.55);max-width:480px;margin:0.6rem auto 1rem;line-height:1.8;font-weight:300}
+.rating-row{position:relative;z-index:1;display:inline-flex;align-items:center;gap:0.5rem;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);padding:0.45rem 1.2rem;border-radius:50px;margin-bottom:2rem;font-size:0.88rem;color:#fff;font-weight:600}
+.stars{color:var(--accent);letter-spacing:2px;font-size:1rem}
+.hero-btns{position:relative;z-index:1;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-r{background:var(--red);color:#fff;padding:0.82rem 2rem;border-radius:9px;font-weight:700;font-size:0.95rem;border:none;cursor:pointer;font-family:'Manrope',sans-serif;transition:all 0.2s;letter-spacing:0.3px}
+.btn-r:hover{background:#a80000;transform:translateY(-2px)}
+.btn-w{background:transparent;color:#fff;padding:0.82rem 2rem;border-radius:9px;font-weight:500;font-size:0.95rem;border:2px solid rgba(255,255,255,0.25);cursor:pointer;font-family:'Manrope',sans-serif;transition:all 0.2s}
+.btn-w:hover{border-color:rgba(255,255,255,0.7)}
+
+/* STATS */
+.stats{display:flex;background:var(--red)}
+.stat{flex:1;text-align:center;padding:1.25rem 0.5rem;border-right:1px solid rgba(255,255,255,0.2)}
+.stat:last-child{border-right:none}
+.stat-n{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:#fff;letter-spacing:1px}
+.stat-l{font-size:0.71rem;color:rgba(255,255,255,0.7);margin-top:2px;letter-spacing:0.5px}
+
+/* SECTION */
+.section{padding:3.5rem 2rem}
+.sec-eye{font-size:0.71rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);text-align:center;margin-bottom:0.4rem}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;color:var(--dark);text-align:center;margin-bottom:0.5rem;letter-spacing:2px}
+.sec-sub{text-align:center;color:var(--muted);font-size:0.9rem;margin-bottom:2.5rem;max-width:450px;margin-left:auto;margin-right:auto;line-height:1.75}
+
+/* PRODUCTS */
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;max-width:980px;margin:0 auto}
+.prod{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:1.5rem 1rem;text-align:center;cursor:pointer;transition:all 0.22s;position:relative;overflow:hidden}
+.prod::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--red);transform:scaleX(0);transition:transform 0.25s}
+.prod:hover{border-color:var(--red);transform:translateY(-5px);box-shadow:0 10px 30px rgba(204,0,0,0.1)}
+.prod:hover::after{transform:scaleX(1)}
+.prod-icon{font-size:2.2rem;display:block;margin-bottom:0.75rem}
+.prod h3{font-size:0.9rem;font-weight:700;color:var(--dark);margin-bottom:0.3rem}
+.prod p{font-size:0.76rem;color:var(--muted);line-height:1.5}
+.prod-tag{display:inline-block;margin-top:0.7rem;background:var(--red-light);color:var(--red);font-size:0.73rem;font-weight:700;padding:0.2rem 0.6rem;border-radius:50px}
+
+/* SERVICES */
+.svc-bg{background:var(--dark)}
+.svc-bg .sec-eye{color:var(--accent)}
+.svc-bg .sec-title{color:#fff}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;max-width:900px;margin:0 auto}
+.svc{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:1.4rem;display:flex;gap:1rem;align-items:flex-start;transition:all 0.22s}
+.svc:hover{background:rgba(255,255,255,0.09);border-color:rgba(204,0,0,0.5);transform:translateY(-3px)}
+.svc-ico{font-size:1.7rem;flex-shrink:0}
+.svc h4{font-size:0.9rem;font-weight:700;color:#fff;margin-bottom:0.3rem}
+.svc p{font-size:0.77rem;color:rgba(255,255,255,0.45);line-height:1.55}
+
+/* BRANDS */
+.brands-bg{background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.brands-row{display:flex;flex-wrap:wrap;justify-content:center;gap:0.8rem;max-width:860px;margin:0 auto}
+.brand-pill{background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:0.6rem 1.3rem;font-size:0.85rem;font-weight:700;color:var(--dark);transition:all 0.2s;cursor:pointer}
+.brand-pill:hover{border-color:var(--red);color:var(--red);background:var(--red-light)}
+
+/* ENQUIRY */
+.enquiry-section{background:var(--bg)}
+.enquiry-box{max-width:640px;margin:0 auto;background:var(--white);border:1px solid var(--border);border-radius:18px;padding:2.2rem;box-shadow:0 4px 24px rgba(0,0,0,0.06)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fg{margin-bottom:1rem}
+.fg label{display:block;font-size:0.81rem;font-weight:600;color:var(--dark);margin-bottom:0.38rem}
+.fg input,.fg select,.fg textarea{width:100%;border:1.5px solid var(--border);border-radius:9px;padding:0.68rem 0.9rem;font-family:'Manrope',sans-serif;font-size:0.9rem;color:var(--text);background:#fff;outline:none;transition:border 0.2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--red)}
+.fg textarea{min-height:85px;resize:vertical}
+.btn-submit{width:100%;background:var(--red);color:#fff;border:none;border-radius:10px;padding:0.9rem;font-family:'Manrope',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:all 0.2s;letter-spacing:0.3px}
+.btn-submit:hover{background:#a80000;transform:translateY(-2px)}
+.success-box{display:none;text-align:center;background:var(--red-light);border:1px solid #fca5a5;border-radius:14px;padding:2rem}
+.success-box .tick{font-size:2.8rem;margin-bottom:0.5rem}
+.success-box h3{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--red);letter-spacing:2px;margin-bottom:0.4rem}
+.success-box p{color:#991b1b;font-size:0.9rem;line-height:1.75}
+
+/* INFO */
+.info-strip{background:var(--accent);padding:1.4rem 2rem;display:flex;align-items:center;justify-content:center;gap:2.5rem;flex-wrap:wrap}
+.iitem{display:flex;align-items:center;gap:0.5rem;font-size:0.87rem;font-weight:700;color:var(--dark)}
+
+footer{background:var(--dark);text-align:center;padding:1.4rem;color:rgba(255,255,255,0.28);font-size:0.79rem;border-top:2px solid var(--red)}
+footer b{color:var(--accent)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero>*{animation:fadeUp 0.55s ease both}
+.hero .hero-badge{animation-delay:0.05s}.hero h1{animation-delay:0.12s}.hero-tagline{animation-delay:0.2s}.rating-row{animation-delay:0.27s}.hero-btns{animation-delay:0.34s}
+</style>
+
+<nav>
+  <div class="logo-area">
+    <div class="logo-icon">CP</div>
+    <div class="logo-text">
+      <div class="l1">Canon PIXMA Zone</div>
+      <div class="l2">Computer &amp; Electronics Store</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#brands">Brands</a></li>
+    <li><a href="#enquiry">Enquiry</a></li>
+  </ul>
+  <a href="#enquiry" class="nav-cta">📩 Get a Quote</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-badge">✦ Putimari's No.1 Computer Store ✦</div>
+  <h1>Canon <span>PIXMA</span><br>Zone</h1>
+  <div class="hero-tagline">Your one-stop shop for printers, computers, mobile accessories and expert repair services — trusted by thousands in Putimari.</div>
+  <div class="rating-row"><span class="stars">★★★★★</span> 5.0 Rating &nbsp;·&nbsp; 24 Reviews on Google</div>
+  <div class="hero-btns">
+    <button class="btn-r" onclick="document.getElementById('enquiry').scrollIntoView({behavior:'smooth'})">Get a Quote Now</button>
+    <button class="btn-w" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Browse Products</button>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-n">5.0★</div><div class="stat-l">Google Rating</div></div>
+  <div class="stat"><div class="stat-n">1000+</div><div class="stat-l">Products in Stock</div></div>
+  <div class="stat"><div class="stat-n">24+</div><div class="stat-l">Happy Reviews</div></div>
+  <div class="stat"><div class="stat-n">Fast</div><div class="stat-l">Repair Turnaround</div></div>
+</div>
+
+<section class="section" id="products">
+  <div class="sec-eye">What We Sell</div>
+  <div class="sec-title">Our Products</div>
+  <div class="sec-sub">From Canon printers to laptops, phones and accessories — everything tech under one roof.</div>
+  <div class="prod-grid">
+    <div class="prod"><span class="prod-icon">🖨️</span><h3>Canon Printers</h3><p>PIXMA inkjet, laser & photo printers — all models available</p><span class="prod-tag">In Stock</span></div>
+    <div class="prod"><span class="prod-icon">💻</span><h3>Laptops & PCs</h3><p>Desktops, laptops, notebooks from top brands</p><span class="prod-tag">In Stock</span></div>
+    <div class="prod"><span class="prod-icon">📱</span><h3>Mobile Phones</h3><p>Latest smartphones and feature phones</p><span class="prod-tag">In Stock</span></div>
+    <div class="prod"><span class="prod-icon">🖥️</span><h3>Monitors</h3><p>LED, LCD monitors for office & gaming</p><span class="prod-tag">In Stock</span></div>
+    <div class="prod"><span class="prod-icon">⌨️</span><h3>Accessories</h3><p>Keyboards, mice, cables, chargers & more</p><span class="prod-tag">In Stock</span></div>
+    <div class="prod"><span class="prod-icon">💾</span><h3>Storage & Memory</h3><p>Pen drives, hard disks, SSDs, memory cards</p><span class="prod-tag">In Stock</span></div>
+    <div class="prod"><span class="prod-icon">🖱️</span><h3>Networking</h3><p>Routers, switches, LAN cables, Wi-Fi devices</p><span class="prod-tag">In Stock</span></div>
+    <div class="prod"><span class="prod-icon">🎧</span><h3>Audio & Headsets</h3><p>Earphones, headphones, speakers & microphones</p><span class="prod-tag">In Stock</span></div>
+  </div>
+</section>
+
+<section class="section svc-bg" id="services">
+  <div class="sec-eye">What We Do</div>
+  <div class="sec-title" style="color:#fff;font-family:'Bebas Neue',sans-serif;font-size:2.4rem;letter-spacing:2px;text-align:center;margin-bottom:0.5rem">Our Services</div>
+  <div class="sec-sub" style="color:rgba(255,255,255,0.45);text-align:center;margin-bottom:2.5rem;font-size:0.9rem">Expert technical services alongside our wide product range.</div>
+  <div class="svc-grid">
+    <div class="svc"><span class="svc-ico">🔧</span><div><h4>Printer Repair</h4><p>Canon, HP, Epson — all printer brands repaired by experts</p></div></div>
+    <div class="svc"><span class="svc-ico">💻</span><div><h4>Laptop Servicing</h4><p>Hardware repair, screen replacement, keyboard & battery fix</p></div></div>
+    <div class="svc"><span class="svc-ico">🖨️</span><div><h4>Ink & Toner Refill</h4><p>All cartridge types refilled at competitive prices</p></div></div>
+    <div class="svc"><span class="svc-ico">📲</span><div><h4>Mobile Repair</h4><p>Screen, battery, charging port & software issues fixed</p></div></div>
+    <div class="svc"><span class="svc-ico">🔌</span><div><h4>PC Assembly</h4><p>Custom PC builds and upgrades to your specification</p></div></div>
+    <div class="svc"><span class="svc-ico">🛡️</span><div><h4>Antivirus & Setup</h4><p>Windows installation, antivirus & software setup</p></div></div>
+  </div>
+</section>
+
+<section class="section brands-bg" id="brands">
+  <div class="sec-eye">Authorized Dealer</div>
+  <div class="sec-title">Brands We Carry</div>
+  <div class="sec-sub">We stock and service products from the world's most trusted technology brands.</div>
+  <div class="brands-row">
+    <div class="brand-pill">Canon</div>
+    <div class="brand-pill">HP</div>
+    <div class="brand-pill">Epson</div>
+    <div class="brand-pill">Samsung</div>
+    <div class="brand-pill">Lenovo</div>
+    <div class="brand-pill">Dell</div>
+    <div class="brand-pill">Acer</div>
+    <div class="brand-pill">Asus</div>
+    <div class="brand-pill">Xiaomi</div>
+    <div class="brand-pill">Realme</div>
+    <div class="brand-pill">TP-Link</div>
+    <div class="brand-pill">Logitech</div>
+    <div class="brand-pill">Western Digital</div>
+    <div class="brand-pill">Seagate</div>
+  </div>
+</section>
+
+<section class="section enquiry-section" id="enquiry">
+  <div class="sec-eye">Contact Us</div>
+  <div class="sec-title">Get a Quote</div>
+  <div class="sec-sub">Looking for a product or need a repair? Fill in your details and we'll get back to you right away.</div>
+  <div class="enquiry-box">
+    <div id="eform">
+      <div class="form-row">
+        <div class="fg"><label>Your Name *</label><input id="en" type="text" placeholder="Full name"/></div>
+        <div class="fg"><label>Mobile Number *</label><input id="ep" type="tel" placeholder="Your phone number"/></div>
+      </div>
+      <div class="fg">
+        <label>What do you need? *</label>
+        <select id="et">
+          <option value="">-- Select enquiry type --</option>
+          <option>🖨️ Buy a Canon Printer</option>
+          <option>💻 Buy a Laptop / PC</option>
+          <option>📱 Buy a Mobile Phone</option>
+          <option>🖥️ Buy a Monitor / Accessory</option>
+          <option>🔧 Printer Repair</option>
+          <option>💻 Laptop / PC Repair</option>
+          <option>📲 Mobile Repair</option>
+          <option>🖨️ Ink / Toner Refill</option>
+          <option>🔌 Custom PC Build</option>
+          <option>💬 General Enquiry</option>
+        </select>
+      </div>
+      <div class="fg"><label>Details / Message</label><textarea id="em" placeholder="Tell us what you're looking for, your budget, or describe the problem..."></textarea></div>
+      <button class="btn-submit" onclick="submitEnquiry()">📩 Send Enquiry</button>
+    </div>
+    <div class="success-box" id="esuccess">
+      <div class="tick">✅</div>
+      <h3>Enquiry Sent!</h3>
+      <p>Thank you for reaching out to Canon PIXMA Zone!<br>We'll contact you shortly to assist you.<br><br>You can also visit us in Putimari or call us directly.<br><br>Rated 5.0 ★ on Google — Trusted by our community 🙏</p>
+    </div>
+  </div>
+</section>
+
+<div class="info-strip">
+  <div class="iitem">📍 <span>Putimari, West Bengal</span></div>
+  <div class="iitem">⏰ <span>Open until 8:30 PM</span></div>
+  <div class="iitem">⭐ <span>5.0 Google Rating</span></div>
+  <div class="iitem">📞 <span>Call / WhatsApp</span></div>
+</div>
+
+<footer>
+  © 2025 <b>Canon PIXMA Zone</b> · Putimari · Computer &amp; Electronics Store · All Rights Reserved
+</footer>
+
+<script>
+function submitEnquiry(){
+  var n=document.getElementById('en').value.trim();
+  var p=document.getElementById('ep').value.trim();
+  var t=document.getElementById('et').value;
+  if(!n||!p||!t){alert('Please fill in your name, mobile number and select what you need.');return;}
+  document.getElementById('eform').style.display='none';
+  document.getElementById('esuccess').style.display='block';
+}
+</script>
